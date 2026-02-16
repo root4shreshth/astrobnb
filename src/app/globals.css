@@ -1,0 +1,311 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* ─── Premium Luxury Dark Palette ─── */
+
+  /* Dark Bases */
+  --color-dark-950: #050508;
+  /* Deepest midnight Black */
+  --color-dark-900: #0a0a0f;
+  /* Main Layout Background */
+  --color-dark-800: #12121a;
+  /* Surface / Card Background */
+  --color-dark-700: #1b1b26;
+  /* Hover / Input Surface */
+  --color-dark-600: #252533;
+
+  /* Accent Blue (Matches Logo) */
+  --color-accent-50: #e8f4fb;
+  --color-accent-100: #c8e3f5;
+  --color-accent-200: #93c9ec;
+  --color-accent-300: #5aade1;
+  --color-accent-400: #2e94d4;
+  --color-accent-500: #0072b5;
+  /* Primary Brand Blue */
+  --color-accent-600: #005c92;
+  --color-accent-700: #00466e;
+
+  /* Accent Gold (Luxury Highlight) */
+  --color-gold-50: #fcf9ee;
+  --color-gold-100: #f7efd1;
+  --color-gold-200: #eee0a4;
+  --color-gold-300: #e2c96b;
+  --color-gold-400: #d8b242;
+  --color-gold-500: #c9a84c;
+  /* Primary Luxury Gold */
+  --color-gold-600: #a88836;
+  --color-gold-700: #85692b;
+
+  /* Semantic */
+  --color-success: #3a9d5c;
+  --color-error: #c03c3c;
+  --color-warning: #d49b2a;
+
+  /* Neutral overrides for dark mode (primarily text opacities) */
+  --color-neutral-50: #ffffff;
+  /* Used with opacity */
+  --color-neutral-100: #f8f9fa;
+  --color-neutral-800: #1a1a1a;
+  --color-neutral-900: #0a0a0a;
+
+  /* Font */
+  --font-sans: var(--font-manrope), system-ui, -apple-system, sans-serif;
+}
+
+/* ─────────────── Base Styles ─────────────── */
+html {
+  scroll-behavior: smooth;
+  background: var(--color-dark-950);
+}
+
+body {
+  background: var(--color-dark-900);
+  color: rgba(255, 255, 255, 0.9);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  letter-spacing: -0.01em;
+}
+
+/* ─── Typography Scale ─── */
+h1,
+h2,
+h3,
+h4 {
+  color: #ffffff;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+}
+
+/* ─────────────── Scroll Reveal ─────────────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ─────────────── Glassmorphism ─────────────── */
+.glass {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-hover:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+}
+
+/* ─────────────── Animations ─────────────── */
+
+/* Continuous Wave drift */
+@keyframes wave-drift {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-wave-slow {
+  animation: wave-drift 22s linear infinite;
+}
+
+.animate-wave-mid {
+  animation: wave-drift 16s linear infinite;
+}
+
+.animate-wave-fast {
+  animation: wave-drift 12s linear infinite;
+}
+
+/* Floating Orb Drift */
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  25% {
+    transform: translate(30px, -20px) scale(1.05);
+  }
+  50% {
+    transform: translate(-20px, 15px) scale(0.97);
+  }
+  75% {
+    transform: translate(15px, 25px) scale(1.02);
+  }
+}
+
+@keyframes float-mid {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(-25px, 20px) scale(1.03);
+  }
+  66% {
+    transform: translate(20px, -15px) scale(0.98);
+  }
+}
+
+@keyframes float-reverse {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  30% {
+    transform: translate(20px, 30px);
+  }
+  60% {
+    transform: translate(-30px, -10px);
+  }
+}
+
+.animate-float-slow {
+  animation: float-slow 25s ease-in-out infinite;
+}
+
+.animate-float-mid {
+  animation: float-mid 20s ease-in-out infinite;
+}
+
+.animate-float-reverse {
+  animation: float-reverse 28s ease-in-out infinite;
+}
+
+/* Floating Particles */
+@keyframes particle-drift-1 {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.2;
+  }
+  25% {
+    transform: translate(40px, -60px) scale(1.5);
+    opacity: 0.4;
+  }
+  50% {
+    transform: translate(-20px, -100px) scale(1);
+    opacity: 0.15;
+  }
+  75% {
+    transform: translate(30px, -40px) scale(1.3);
+    opacity: 0.3;
+  }
+}
+
+@keyframes particle-drift-2 {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.15;
+  }
+  33% {
+    transform: translate(-50px, -80px) scale(1.4);
+    opacity: 0.35;
+  }
+  66% {
+    transform: translate(30px, -50px) scale(0.8);
+    opacity: 0.2;
+  }
+}
+
+@keyframes particle-drift-3 {
+  0%,
+  100% {
+    transform: translate(0, 0);
+    opacity: 0.2;
+  }
+  40% {
+    transform: translate(60px, -70px);
+    opacity: 0.1;
+  }
+  80% {
+    transform: translate(-40px, -30px);
+    opacity: 0.3;
+  }
+}
+
+.animate-particle-1 {
+  animation: particle-drift-1 18s ease-in-out infinite;
+}
+
+.animate-particle-2 {
+  animation: particle-drift-2 22s ease-in-out infinite;
+}
+
+.animate-particle-3 {
+  animation: particle-drift-3 15s ease-in-out infinite;
+}
+
+/* Subtle Glow Pulse */
+@keyframes glow-pulse {
+  0% {
+    box-shadow: 0 0 5px rgba(0, 114, 181, 0.2);
+  }
+
+  50% {
+    box-shadow: 0 0 20px rgba(0, 114, 181, 0.4);
+  }
+
+  100% {
+    box-shadow: 0 0 5px rgba(0, 114, 181, 0.2);
+  }
+}
+
+.glow-blue {
+  animation: glow-pulse 4s infinite ease-in-out;
+}
+
+/* ─── Standard Overrides ─── */
+::selection {
+  background: var(--color-accent-500);
+  color: #ffffff;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@supports (padding-bottom: env(safe-area-inset-bottom)) {
+  .safe-area-pb {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+/* ─── Leaflet Map Overrides ─── */
+.leaflet-popup-content-wrapper {
+  border-radius: 16px !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3) !important;
+}
+
+.leaflet-popup-tip {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2) !important;
+}
+
+.leaflet-control-zoom a {
+  background: #12121a !important;
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+.leaflet-control-zoom a:hover {
+  background: #1b1b26 !important;
+}
