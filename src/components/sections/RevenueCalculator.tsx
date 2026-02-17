@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useCallback } from "react";
 import { SectionWrapper } from "@/components/ui/SectionWrapper";
 import { Overline } from "@/components/ui/Overline";
 import { Button } from "@/components/ui/Button";
@@ -8,6 +8,12 @@ import { Input } from "@/components/ui/Input";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { locations } from "@/data/locations";
 import { cn, isValidEmail } from "@/lib/utils";
+
+// Cal.com configuration — reads from env
+const CAL_LINK = process.env.NEXT_PUBLIC_CAL_LINK || "astrobnb/consultation";
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+type CalFunction = (...args: any[]) => void;
 
 type Step = "bedrooms" | "location" | "contact" | "submitting" | "success";
 
@@ -87,6 +93,18 @@ export function RevenueCalculator() {
     if (step === "location") setStep("bedrooms");
     if (step === "contact") setStep("location");
   };
+
+  const openCalPopup = useCallback(() => {
+    const w = window as typeof window & { Cal?: CalFunction };
+    if (w.Cal) {
+      w.Cal("modal", {
+        calLink: CAL_LINK,
+        config: { layout: "month_view", theme: "dark" },
+      });
+    } else {
+      window.open(`https://app.cal.com/${CAL_LINK}`, "_blank", "noopener,noreferrer");
+    }
+  }, []);
 
   const currentStepIndex = step === "bedrooms" ? 0 : step === "location" ? 1 : 2;
 
@@ -274,6 +292,24 @@ export function RevenueCalculator() {
           )}
         </div>
       </div>
+
+      {/* CTA below calculator — Book a consultation */}
+      <ScrollReveal delay={0.3}>
+        <div className="mx-auto mt-10 max-w-lg rounded-2xl border border-accent-500/10 bg-accent-500/5 px-8 py-8 text-center backdrop-blur-sm">
+          <h3 className="text-base font-bold text-white">
+            Want a Deeper Breakdown?
+          </h3>
+          <p className="mt-2 text-sm leading-relaxed text-white/40">
+            Let us analyze your property in detail for free. We&apos;ll provide a comprehensive revenue
+            projection and show you exactly how we can maximize your earnings.
+          </p>
+          <div className="mt-6">
+            <Button onClick={openCalPopup} variant="primary">
+              Book a Free Consultation
+            </Button>
+          </div>
+        </div>
+      </ScrollReveal>
     </SectionWrapper>
   );
 }

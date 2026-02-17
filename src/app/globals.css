@@ -269,6 +269,20 @@ h4 {
   animation: glow-pulse 4s infinite ease-in-out;
 }
 
+/* Continuous Marquee Scroll */
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-33.333%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 20s linear infinite;
+}
+
 /* ─── Standard Overrides ─── */
 ::selection {
   background: var(--color-accent-500);

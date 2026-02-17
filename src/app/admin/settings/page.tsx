@@ -10,6 +10,7 @@ const sectionLabels: Record<string, string> = {
   comparison: "Long-Term vs Short-Term",
   process: "How It Works",
   trust: "Trust & Safety",
+  reviews: "Client Reviews",
   portfolio: "Our Works (Portfolio)",
   calculator: "Revenue Calculator",
   cta: "Final CTA",

@@ -3,7 +3,7 @@
 import { SectionWrapper } from "@/components/ui/SectionWrapper";
 import { Overline } from "@/components/ui/Overline";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
-import { comparisonData } from "@/data/comparison";
+import { comparisonData, strStats } from "@/data/comparison";
 
 function CheckIcon() {
   return (
@@ -38,9 +38,31 @@ export function ComparisonSection() {
         </div>
       </ScrollReveal>
 
+      {/* Stats Highlight Bar */}
+      <ScrollReveal delay={0.15}>
+        <div className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
+          {strStats.map((stat) => (
+            <div
+              key={stat.label}
+              className="rounded-2xl border border-accent-500/15 bg-accent-500/5 px-5 py-5 text-center backdrop-blur-sm"
+            >
+              <div className="text-2xl font-extrabold text-accent-400 sm:text-3xl">
+                {stat.value}
+              </div>
+              <div className="mt-1 text-xs font-bold text-white/60">
+                {stat.label}
+              </div>
+              <div className="mt-0.5 text-[10px] text-white/25">
+                {stat.sublabel}
+              </div>
+            </div>
+          ))}
+        </div>
+      </ScrollReveal>
+
       {/* Desktop Table */}
-      <ScrollReveal delay={0.2}>
-        <div className="mt-12 hidden md:block overflow-hidden rounded-2xl border border-white/5 bg-white/[0.02] backdrop-blur-xl">
+      <ScrollReveal delay={0.3}>
+        <div className="mt-10 hidden md:block overflow-hidden rounded-2xl border border-white/5 bg-white/[0.02] backdrop-blur-xl">
           <div className="grid grid-cols-2">
             <div className="border-b border-r border-white/5 bg-white/[0.03] px-8 py-4">
               <h3 className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/25">
@@ -74,7 +96,7 @@ export function ComparisonSection() {
 
       {/* Mobile Cards */}
       <div className="mt-10 md:hidden space-y-4">
-        <ScrollReveal delay={0.2}>
+        <ScrollReveal delay={0.3}>
           <div className="rounded-2xl border border-white/5 bg-white/[0.02] p-6">
             <h3 className="text-[10px] font-bold uppercase tracking-widest text-white/20 mb-5">
               Traditional Lease
@@ -90,7 +112,7 @@ export function ComparisonSection() {
           </div>
         </ScrollReveal>
 
-        <ScrollReveal delay={0.3}>
+        <ScrollReveal delay={0.4}>
           <div className="rounded-2xl border border-accent-500/20 bg-accent-500/5 p-6">
             <h3 className="text-[10px] font-bold uppercase tracking-widest text-accent-400 mb-5">
               AstroBnB Short-Term

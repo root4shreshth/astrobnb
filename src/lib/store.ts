@@ -40,9 +40,10 @@ const defaultSettings: SectionSetting[] = [
   { sectionId: "comparison", visible: true, displayOrder: 2, updatedAt: new Date().toISOString() },
   { sectionId: "process", visible: true, displayOrder: 3, updatedAt: new Date().toISOString() },
   { sectionId: "trust", visible: true, displayOrder: 4, updatedAt: new Date().toISOString() },
-  { sectionId: "portfolio", visible: true, displayOrder: 5, updatedAt: new Date().toISOString() },
-  { sectionId: "calculator", visible: true, displayOrder: 6, updatedAt: new Date().toISOString() },
-  { sectionId: "cta", visible: true, displayOrder: 7, updatedAt: new Date().toISOString() },
+  { sectionId: "reviews", visible: true, displayOrder: 5, updatedAt: new Date().toISOString() },
+  { sectionId: "portfolio", visible: true, displayOrder: 6, updatedAt: new Date().toISOString() },
+  { sectionId: "calculator", visible: true, displayOrder: 7, updatedAt: new Date().toISOString() },
+  { sectionId: "cta", visible: true, displayOrder: 8, updatedAt: new Date().toISOString() },
 ];
 
 // Default sample projects

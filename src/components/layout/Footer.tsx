@@ -63,7 +63,7 @@ export function Footer() {
           {/* Brand */}
           <div className="md:col-span-2">
             <div className="text-xl font-black uppercase tracking-[0.3em] text-white">
-              {SITE_NAME}<span className="text-accent-400">.</span>
+              {SITE_NAME}
             </div>
             <p className="mt-8 text-sm leading-[1.8] text-white/30 max-w-sm font-medium">
               Full-service short-term rental management across Canada.

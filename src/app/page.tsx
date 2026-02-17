@@ -5,6 +5,7 @@ import { SegmentationSection } from "@/components/sections/SegmentationSection";
 import { ComparisonSection } from "@/components/sections/ComparisonSection";
 import { ProcessSection } from "@/components/sections/ProcessSection";
 import { TrustSafetySection } from "@/components/sections/TrustSafetySection";
+import { ReviewsSection } from "@/components/sections/ReviewsSection";
 import { OurWorksSection } from "@/components/sections/OurWorksSection";
 import { RevenueCalculator } from "@/components/sections/RevenueCalculator";
 import { CTASection } from "@/components/sections/CTASection";
@@ -23,6 +24,7 @@ export default function Home() {
         <ComparisonSection />
         <ProcessSection />
         <TrustSafetySection />
+        <ReviewsSection />
         <OurWorksSection />
         <RevenueCalculator />
         <CTASection />

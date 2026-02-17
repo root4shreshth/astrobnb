@@ -5,6 +5,23 @@ import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
 
+function FeatureCheck({ text }: { text: string }) {
+  return (
+    <li className="flex items-start gap-2.5">
+      <svg
+        className="mt-0.5 h-4 w-4 shrink-0 text-accent-400"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+        strokeWidth={2.5}
+      >
+        <path strokeLinecap="round" strokeLinejoin="round" d="m4.5 12.75 6 6 9-13.5" />
+      </svg>
+      <span className="text-xs leading-relaxed text-white/40">{text}</span>
+    </li>
+  );
+}
+
 const segments = [
   {
     icon: (
@@ -19,6 +36,14 @@ const segments = [
     badge: "80/20 Revenue Split",
     cta: "Explore Full Management",
     href: "#calculator",
+    features: [
+      "Professional photography & listing optimization",
+      "Dynamic pricing strategy",
+      "Guest communication & screening",
+      "Cleaning & turnover coordination",
+      "Maintenance & emergency support",
+      "Monthly reporting & revenue payouts",
+    ],
   },
   {
     icon: (
@@ -33,6 +58,14 @@ const segments = [
     badge: "Personalized Strategy",
     cta: "Explore Consultancy",
     href: "#calculator",
+    features: [
+      "Listing audit & optimization recommendations",
+      "Pricing strategy workshop",
+      "Guest communication templates",
+      "Interior design & staging advice",
+      "Platform setup (Airbnb, Vrbo, Booking.com)",
+      "Ongoing mentorship & support",
+    ],
   },
 ];
 
@@ -65,11 +98,24 @@ export function SegmentationSection() {
               <p className="mt-1 text-[10px] font-semibold uppercase tracking-[0.15em] text-accent-400">
                 {seg.subtitle}
               </p>
-              <p className="mt-3 flex-1 text-sm leading-relaxed text-white/40">
+              <p className="mt-3 text-sm leading-relaxed text-white/40">
                 {seg.description}
               </p>
-              <div className="mt-6">
-                <Button href={seg.href} variant="secondary" className="w-full sm:w-auto">
+
+              {/* Expanded feature list */}
+              <div className="mt-5 border-t border-white/5 pt-5">
+                <p className="mb-3 text-[10px] font-bold uppercase tracking-[0.15em] text-white/25">
+                  What&apos;s Included
+                </p>
+                <ul className="space-y-2.5">
+                  {seg.features.map((feature) => (
+                    <FeatureCheck key={feature} text={feature} />
+                  ))}
+                </ul>
+              </div>
+
+              <div className="mt-6 pt-2">
+                <Button href={seg.href} variant="primary" className="w-full sm:w-auto">
                   {seg.cta}
                 </Button>
               </div>
