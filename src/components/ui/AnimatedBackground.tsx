@@ -7,7 +7,7 @@
 export function AnimatedBackground() {
   return (
     <div
-      className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
+      className="animated-bg pointer-events-none fixed inset-0 z-0 overflow-hidden transition-opacity duration-700"
       aria-hidden="true"
     >
       {/* Slow-moving gradient orbs */}

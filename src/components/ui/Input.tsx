@@ -23,7 +23,7 @@ export function Input({
 }: InputProps) {
   return (
     <div className={cn("space-y-3", className)}>
-      <label className="block text-[11px] font-bold uppercase tracking-[0.15em] text-white/40">
+      <label className="block text-[11px] font-bold uppercase tracking-[0.15em] text-[var(--theme-text-secondary)]">
         {label}
         {required && <span className="text-error ml-1">*</span>}
       </label>
@@ -34,10 +34,10 @@ export function Input({
         placeholder={placeholder}
         required={required}
         className={cn(
-          "w-full rounded-2xl border bg-white/[0.04] px-6 py-4 text-base text-white outline-none transition-all duration-300 backdrop-blur-md",
-          "placeholder:text-white/10",
-          "focus:border-accent-500/50 focus:bg-white/[0.08] focus:ring-4 focus:ring-accent-500/10",
-          error ? "border-error/50" : "border-white/10"
+          "w-full rounded-2xl border bg-[var(--theme-input-bg)] px-6 py-4 text-base text-[var(--theme-text)] outline-none transition-all duration-300 backdrop-blur-md",
+          "placeholder:text-[var(--theme-text-muted)]",
+          "focus:border-accent-500/50 focus:bg-[var(--theme-surface-hover)] focus:ring-4 focus:ring-accent-500/10",
+          error ? "border-error/50" : "border-[var(--theme-input-border)]"
         )}
       />
       {error && <p className="text-[10px] font-medium text-error/80">{error}</p>}

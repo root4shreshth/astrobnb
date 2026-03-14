@@ -14,18 +14,19 @@ export function SectionWrapper({
   className,
   bg = "dark",
 }: SectionWrapperProps) {
+  /* Theme-aware backgrounds via CSS custom properties */
   const bgStyles = {
-    dark: "bg-dark-900",
-    darker: "bg-dark-950",
-    glass: "bg-dark-800/50 backdrop-blur-sm border-y border-white/5",
-    accent: "bg-accent-950/20", // Subtle tinted section
+    dark: "bg-[var(--theme-bg)]",
+    darker: "bg-[var(--theme-bg-alt)]",
+    glass: "bg-[var(--theme-bg-glass)] backdrop-blur-sm border-y border-[var(--theme-border)]",
+    accent: "bg-accent-950/20",
   };
 
   return (
     <section
       id={id}
       className={cn(
-        "py-20 md:py-28",
+        "py-20 md:py-28 transition-colors duration-400",
         bgStyles[bg],
         className
       )}

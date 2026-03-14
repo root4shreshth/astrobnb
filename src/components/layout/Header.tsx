@@ -4,17 +4,32 @@ import { useState, useEffect } from "react";
 import Image from "next/image";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
+import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { NAV_LINKS } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [theme, setTheme] = useState<"dark" | "light">("dark");
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20);
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  // Observe data-theme attribute changes
+  useEffect(() => {
+    const html = document.documentElement;
+    const updateTheme = () => {
+      setTheme((html.getAttribute("data-theme") as "dark" | "light") || "dark");
+    };
+    updateTheme();
+
+    const observer = new MutationObserver(updateTheme);
+    observer.observe(html, { attributes: true, attributeFilter: ["data-theme"] });
+    return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
@@ -25,12 +40,16 @@ export function Header() {
     }
   }, [mobileOpen]);
 
+  const isLight = theme === "light";
+
   return (
     <header
       className={cn(
         "fixed top-0 left-0 right-0 z-50 transition-all duration-700",
         scrolled
-          ? "bg-dark-950/70 py-4 backdrop-blur-2xl border-b border-white/5"
+          ? isLight
+            ? "bg-[var(--theme-header-bg)] py-4 backdrop-blur-2xl border-b border-[var(--theme-header-border)] shadow-sm"
+            : "bg-dark-950/70 py-4 backdrop-blur-2xl border-b border-white/5"
           : "bg-transparent py-7"
       )}
     >
@@ -39,7 +58,7 @@ export function Header() {
           {/* Logo */}
           <a href="/" className="relative z-50 flex items-center gap-2 group">
             <Image
-              src="/images/logo-white.png"
+              src={isLight && scrolled ? "/images/logo.png" : "/images/logo-white.png"}
               alt="AstroBnB"
               width={140}
               height={40}
@@ -54,12 +73,18 @@ export function Header() {
               <a
                 key={link.href}
                 href={link.href}
-                className="group relative text-[11px] font-bold uppercase tracking-[0.2em] text-white/50 transition-colors hover:text-white"
+                className={cn(
+                  "group relative text-[11px] font-bold uppercase tracking-[0.2em] transition-colors",
+                  isLight && scrolled
+                    ? "text-gray-400 hover:text-gray-900"
+                    : "text-white/50 hover:text-white"
+                )}
               >
                 {link.label}
                 <span className="absolute -bottom-1 left-0 h-[1px] w-0 bg-accent-400 transition-all duration-300 group-hover:w-full" />
               </a>
             ))}
+            <ThemeToggle />
             <Button
               href="#calculator"
               variant="primary"
@@ -70,24 +95,30 @@ export function Header() {
           </div>
 
           {/* Mobile Hamburger */}
-          <button
-            onClick={() => setMobileOpen(!mobileOpen)}
-            className="group relative z-50 flex h-10 w-10 flex-col items-center justify-center gap-1.5 lg:hidden"
-            aria-label="Toggle menu"
-          >
-            <span className={cn(
-              "block h-0.5 w-6 bg-white transition-all duration-500",
-              mobileOpen && "translate-y-2 rotate-45"
-            )} />
-            <span className={cn(
-              "block h-0.5 w-6 bg-white transition-all duration-500",
-              mobileOpen && "opacity-0 scale-0"
-            )} />
-            <span className={cn(
-              "block h-0.5 w-6 bg-white transition-all duration-500",
-              mobileOpen && "-translate-y-2 -rotate-45"
-            )} />
-          </button>
+          <div className="flex items-center gap-3 lg:hidden">
+            <ThemeToggle />
+            <button
+              onClick={() => setMobileOpen(!mobileOpen)}
+              className="group relative z-50 flex h-10 w-10 flex-col items-center justify-center gap-1.5"
+              aria-label="Toggle menu"
+            >
+              <span className={cn(
+                "block h-0.5 w-6 transition-all duration-500",
+                isLight && scrolled && !mobileOpen ? "bg-gray-800" : "bg-white",
+                mobileOpen && "translate-y-2 rotate-45 bg-white"
+              )} />
+              <span className={cn(
+                "block h-0.5 w-6 transition-all duration-500",
+                isLight && scrolled && !mobileOpen ? "bg-gray-800" : "bg-white",
+                mobileOpen && "opacity-0 scale-0"
+              )} />
+              <span className={cn(
+                "block h-0.5 w-6 transition-all duration-500",
+                isLight && scrolled && !mobileOpen ? "bg-gray-800" : "bg-white",
+                mobileOpen && "-translate-y-2 -rotate-45 bg-white"
+              )} />
+            </button>
+          </div>
         </nav>
       </Container>
 

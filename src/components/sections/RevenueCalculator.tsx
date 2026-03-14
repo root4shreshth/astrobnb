@@ -110,14 +110,14 @@ export function RevenueCalculator() {
 
   return (
     <SectionWrapper id="calculator" bg="glass">
-      <div className="mx-auto max-w-lg rounded-2xl border border-white/5 bg-white/[0.02] px-6 py-10 shadow-2xl backdrop-blur-xl md:px-10 md:py-12">
+      <div className="mx-auto max-w-lg rounded-2xl border border-[var(--theme-border)] bg-[var(--theme-card-bg)] px-6 py-10 shadow-[0_4px_24px_var(--theme-shadow)] backdrop-blur-xl md:px-10 md:py-12">
         <div className="text-center">
           <ScrollReveal>
             <Overline>Revenue Estimator</Overline>
-            <h2 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
+            <h2 className="text-2xl font-bold tracking-tight text-[var(--theme-heading)] sm:text-3xl">
               How Much Could You Earn?
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-white/40">
+            <p className="mt-3 text-sm leading-relaxed text-[var(--theme-text-secondary)]">
               Get a personalized revenue estimate for your property in under a minute.
             </p>
           </ScrollReveal>
@@ -135,7 +135,7 @@ export function RevenueCalculator() {
                     ? "w-10 bg-accent-500"
                     : i < currentStepIndex
                       ? "w-3 bg-accent-500/40"
-                      : "w-3 bg-white/10"
+                      : "w-3 bg-[var(--theme-text-muted)]"
                 )}
               />
             ))}
@@ -146,7 +146,7 @@ export function RevenueCalculator() {
           {/* Step 1: Bedrooms */}
           {step === "bedrooms" && (
             <div className="space-y-8">
-              <h3 className="text-center text-xs font-bold uppercase tracking-[0.2em] text-white/50">
+              <h3 className="text-center text-xs font-bold uppercase tracking-[0.2em] text-[var(--theme-text-secondary)]">
                 Number of Bedrooms
               </h3>
               <div className="flex flex-wrap justify-center gap-3">
@@ -158,7 +158,7 @@ export function RevenueCalculator() {
                       "flex h-18 w-18 flex-col items-center justify-center rounded-2xl border-2 transition-all duration-300",
                       bedrooms === opt.value
                         ? "border-accent-500 bg-accent-500/10 text-accent-400 scale-105"
-                        : "border-white/5 bg-white/[0.03] text-white/30 hover:border-white/15 hover:bg-white/[0.06]"
+                        : "border-[var(--theme-border)] bg-[var(--theme-surface)] text-[var(--theme-text-muted)] hover:border-[var(--theme-border-hover)] hover:bg-[var(--theme-surface-hover)]"
                     )}
                   >
                     <span className="text-xl font-bold">
@@ -179,11 +179,11 @@ export function RevenueCalculator() {
               <div className="flex items-center justify-between">
                 <button
                   onClick={goBack}
-                  className="text-[10px] font-bold uppercase tracking-widest text-white/20 hover:text-accent-400 transition-colors"
+                  className="text-[10px] font-bold uppercase tracking-widest text-[var(--theme-text-muted)] hover:text-accent-400 transition-colors"
                 >
                   &larr; Back
                 </button>
-                <span className="text-[10px] font-bold uppercase tracking-widest text-white/20">Step 2 of 3</span>
+                <span className="text-[10px] font-bold uppercase tracking-widest text-[var(--theme-text-muted)]">Step 2 of 3</span>
               </div>
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
                 {locations.map((loc) => (
@@ -194,7 +194,7 @@ export function RevenueCalculator() {
                       "rounded-xl border-2 px-4 py-3 text-xs font-bold uppercase tracking-wider transition-all duration-300",
                       location === loc.value
                         ? "border-accent-500 bg-accent-500/10 text-accent-400"
-                        : "border-white/5 bg-white/[0.04] text-white/30 hover:border-white/15"
+                        : "border-[var(--theme-border)] bg-[var(--theme-surface)] text-[var(--theme-text-muted)] hover:border-[var(--theme-border-hover)]"
                     )}
                   >
                     {loc.label}
@@ -222,13 +222,13 @@ export function RevenueCalculator() {
               <div className="flex items-center justify-between">
                 <button
                   onClick={goBack}
-                  className="text-[10px] font-bold uppercase tracking-widest text-white/20 hover:text-accent-400 transition-colors"
+                  className="text-[10px] font-bold uppercase tracking-widest text-[var(--theme-text-muted)] hover:text-accent-400 transition-colors"
                 >
                   &larr; Back
                 </button>
-                <span className="text-[10px] font-bold uppercase tracking-widest text-white/20">Step 3 of 3</span>
+                <span className="text-[10px] font-bold uppercase tracking-widest text-[var(--theme-text-muted)]">Step 3 of 3</span>
               </div>
-              <h3 className="text-center text-xs font-bold uppercase tracking-[0.15em] text-white/50">
+              <h3 className="text-center text-xs font-bold uppercase tracking-[0.15em] text-[var(--theme-text-secondary)]">
                 Where should we send your estimate?
               </h3>
               <div className="space-y-4">
@@ -253,7 +253,7 @@ export function RevenueCalculator() {
               <Button onClick={handleSubmit} disabled={!email} className="w-full">
                 Get My Estimate
               </Button>
-              <p className="text-center text-[10px] text-white/25">
+              <p className="text-center text-[10px] text-[var(--theme-text-muted)]">
                 We&rsquo;ll send a detailed revenue report within 24 hours.
               </p>
             </div>
@@ -263,12 +263,12 @@ export function RevenueCalculator() {
           {step === "submitting" && (
             <div className="flex flex-col items-center justify-center py-14 text-center">
               <div className="relative h-14 w-14">
-                <div className="absolute inset-0 animate-spin rounded-full border-[3px] border-white/5 border-t-accent-500" />
+                <div className="absolute inset-0 animate-spin rounded-full border-[3px] border-[var(--theme-border)] border-t-accent-500" />
               </div>
-              <p className="mt-8 text-sm font-bold text-white/70 uppercase tracking-widest">
+              <p className="mt-8 text-sm font-bold text-[var(--theme-text)] uppercase tracking-widest">
                 Calculating<span className="animate-pulse">...</span>
               </p>
-              <p className="mt-2 text-xs text-white/30">Analyzing market data for your area</p>
+              <p className="mt-2 text-xs text-[var(--theme-text-muted)]">Analyzing market data for your area</p>
             </div>
           )}
 
@@ -280,8 +280,8 @@ export function RevenueCalculator() {
                   <path strokeLinecap="round" strokeLinejoin="round" d="m4.5 12.75 6 6 9-13.5" />
                 </svg>
               </div>
-              <h3 className="text-xl font-bold text-white">Your Estimate Is on Its Way!</h3>
-              <p className="mt-3 max-w-sm text-sm leading-relaxed text-white/40">
+              <h3 className="text-xl font-bold text-[var(--theme-heading)]">Your Estimate Is on Its Way!</h3>
+              <p className="mt-3 max-w-sm text-sm leading-relaxed text-[var(--theme-text-secondary)]">
                 We&rsquo;ve received your details and will send a personalized revenue report to{" "}
                 <span className="text-accent-400 font-medium">{email}</span> within 24 hours.
               </p>
@@ -296,10 +296,10 @@ export function RevenueCalculator() {
       {/* CTA below calculator — Book a consultation */}
       <ScrollReveal delay={0.3}>
         <div className="mx-auto mt-10 max-w-lg rounded-2xl border border-accent-500/10 bg-accent-500/5 px-8 py-8 text-center backdrop-blur-sm">
-          <h3 className="text-base font-bold text-white">
+          <h3 className="text-base font-bold text-[var(--theme-heading)]">
             Want a Deeper Breakdown?
           </h3>
-          <p className="mt-2 text-sm leading-relaxed text-white/40">
+          <p className="mt-2 text-sm leading-relaxed text-[var(--theme-text-secondary)]">
             Let us analyze your property in detail for free. We&apos;ll provide a comprehensive revenue
             projection and show you exactly how we can maximize your earnings.
           </p>

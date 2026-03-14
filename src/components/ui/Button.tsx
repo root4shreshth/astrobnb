@@ -16,13 +16,13 @@ const variants: Record<ButtonVariant, string> = {
   primary:
     "bg-accent-500 text-white hover:bg-accent-400 active:bg-accent-600 shadow-[0_0_15px_rgba(0,114,181,0.2)] hover:shadow-[0_0_20px_rgba(0,114,181,0.35)]",
   secondary:
-    "bg-white/8 text-white/80 backdrop-blur-md hover:bg-white/15 active:bg-white/20 border border-white/10",
+    "bg-[var(--theme-surface)] text-[var(--theme-text-secondary)] backdrop-blur-md hover:bg-[var(--theme-surface-hover)] active:bg-[var(--theme-icon-bg)] border border-[var(--theme-border)]",
   gold:
     "bg-gold-500 text-dark-950 hover:bg-gold-400 active:bg-gold-600 shadow-[0_0_15px_rgba(201,168,76,0.2)]",
   "outline-white":
-    "border border-white/20 text-white/70 hover:bg-white/8 hover:text-white hover:border-white/30",
+    "border border-[var(--theme-border)] text-[var(--theme-text-secondary)] hover:bg-[var(--theme-surface)] hover:text-[var(--theme-text)] hover:border-[var(--theme-border-hover)]",
   ghost:
-    "text-white/50 hover:text-white hover:bg-white/5",
+    "text-[var(--theme-text-secondary)] hover:text-[var(--theme-text)] hover:bg-[var(--theme-surface)]",
 };
 
 export function Button({

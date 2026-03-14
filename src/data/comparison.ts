@@ -41,6 +41,6 @@ export const comparisonData: ComparisonItem[] = [
 export const strStats = [
   { value: "2-3x", label: "Higher Revenue", sublabel: "vs. Long-Term Leases" },
   { value: "73%", label: "Occupancy Rate", sublabel: "Urban Canadian Markets" },
-  { value: "$150", label: "Average Nightly Rate", sublabel: "Comparable Properties" },
+  { value: "$236", label: "Average Nightly Rate", sublabel: "Comparable Properties" },
   { value: "15-20%", label: "Faster Appreciation", sublabel: "With Professional Care" },
 ];

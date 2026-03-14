@@ -34,8 +34,8 @@ function ProjectCard({
       className={cn(
         "group relative cursor-pointer overflow-hidden rounded-3xl border backdrop-blur-2xl transition-all duration-500",
         isActive
-          ? "border-accent-400/40 bg-white/[0.08] shadow-[0_20px_50px_rgba(0,114,181,0.15)]"
-          : "border-white/[0.08] bg-white/[0.03] hover:-translate-y-2 hover:bg-white/[0.06] hover:border-white/[0.15] hover:shadow-[0_20px_50px_rgba(0,0,0,0.5)]"
+          ? "border-accent-400/40 bg-[var(--theme-surface-hover)] shadow-[0_20px_50px_rgba(0,114,181,0.15)]"
+          : "border-[var(--theme-border)] bg-[var(--theme-card-bg)] hover:-translate-y-2 hover:bg-[var(--theme-surface-hover)] hover:border-[var(--theme-border-hover)] hover:shadow-[0_20px_50px_var(--theme-shadow)]"
       )}
     >
       {/* Image */}
@@ -82,8 +82,8 @@ function ProjectCard({
 
       {/* Content */}
       <div className="p-6">
-        <h3 className="text-lg font-bold text-white mb-1">{project.name}</h3>
-        <div className="flex items-center gap-1.5 text-white/40 text-xs mb-3">
+        <h3 className="text-lg font-bold text-[var(--theme-heading)] mb-1">{project.name}</h3>
+        <div className="flex items-center gap-1.5 text-[var(--theme-text-secondary)] text-xs mb-3">
           <svg
             className="h-3.5 w-3.5"
             fill="none"
@@ -104,7 +104,7 @@ function ProjectCard({
           </svg>
           {project.location}
         </div>
-        <p className="text-sm leading-relaxed text-white/35 mb-4 line-clamp-2">
+        <p className="text-sm leading-relaxed text-[var(--theme-text-secondary)] mb-4 line-clamp-2">
           {project.description}
         </p>
 
@@ -272,7 +272,7 @@ function GoogleMapJS({
 
   return (
     <div
-      className="relative w-full rounded-3xl border border-white/[0.08] overflow-hidden"
+      className="relative w-full rounded-3xl border border-[var(--theme-border)] overflow-hidden"
       style={{ aspectRatio: "16/9" }}
     >
       <div ref={mapContainerRef} className="absolute inset-0" />
@@ -437,7 +437,7 @@ function LeafletMap({
 
   return (
     <div
-      className="relative w-full rounded-3xl border border-white/[0.08] overflow-hidden"
+      className="relative w-full rounded-3xl border border-[var(--theme-border)] overflow-hidden"
       style={{ aspectRatio: "16/9" }}
     >
       <div ref={mapContainerRef} className="absolute inset-0 z-0" />
@@ -501,10 +501,10 @@ export function OurWorksSection() {
       <ScrollReveal>
         <div className="text-center max-w-xl mx-auto">
           <Overline>Our Portfolio</Overline>
-          <h2 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
+          <h2 className="text-2xl font-bold tracking-tight text-[var(--theme-heading)] sm:text-3xl">
             Properties We Manage
           </h2>
-          <p className="mx-auto mt-3 max-w-lg text-sm leading-relaxed text-white/40">
+          <p className="mx-auto mt-3 max-w-lg text-sm leading-relaxed text-[var(--theme-text-secondary)]">
             Explore our curated collection of premium short-term rental
             properties across Canada. Each property is professionally managed to
             maximize your returns.
@@ -553,16 +553,13 @@ export function OurWorksSection() {
       <ScrollReveal delay={0.3}>
         <div className="mt-12 flex flex-wrap justify-center gap-8 md:gap-16">
           {[
-            { label: "Properties Managed", value: projects.length },
-            {
-              label: "Cities Covered",
-              value: new Set(projects.map((p) => p.city)).size,
-            },
-            { label: "Happy Owners", value: `${projects.length}+` },
+            { label: "Properties Managed", value: "25" },
+            { label: "Countries Covered", value: "4" },
+            { label: "Happy Owners", value: "20+" },
           ].map((stat) => (
             <div key={stat.label} className="text-center">
               <p className="text-3xl font-bold text-accent-400">{stat.value}</p>
-              <p className="mt-1 text-xs font-medium text-white/30 uppercase tracking-wider">
+              <p className="mt-1 text-xs font-medium text-[var(--theme-text-muted)] uppercase tracking-wider">
                 {stat.label}
               </p>
             </div>

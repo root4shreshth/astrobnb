@@ -28,10 +28,10 @@ export function TrustSafetySection() {
       <ScrollReveal>
         <div className="text-center max-w-xl mx-auto">
           <Overline>Peace of Mind</Overline>
-          <h2 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
+          <h2 className="text-2xl font-bold tracking-tight text-[var(--theme-heading)] sm:text-3xl">
             Your Property Is in Safe Hands
           </h2>
-          <p className="mx-auto mt-3 max-w-lg text-sm leading-relaxed text-white/40">
+          <p className="mx-auto mt-3 max-w-lg text-sm leading-relaxed text-[var(--theme-text-secondary)]">
             Your biggest concern: &ldquo;What if guests throw a party?&rdquo; Here&rsquo;s how we protect your investment.
           </p>
         </div>
@@ -41,13 +41,13 @@ export function TrustSafetySection() {
         {trustItems.map((item, i) => (
           <ScrollReveal key={item.title} delay={i * 0.15}>
             <Card className="text-center h-full">
-              <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-white/[0.04] transition-all duration-500 group-hover:scale-105">
+              <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--theme-icon-bg)] transition-all duration-500 group-hover:scale-105">
                 {icons[item.icon]}
               </div>
-              <h3 className="text-base font-bold text-white mb-2">
+              <h3 className="text-base font-bold text-[var(--theme-heading)] mb-2">
                 {item.title}
               </h3>
-              <p className="text-sm leading-relaxed text-white/35">
+              <p className="text-sm leading-relaxed text-[var(--theme-text-secondary)]">
                 {item.description}
               </p>
             </Card>

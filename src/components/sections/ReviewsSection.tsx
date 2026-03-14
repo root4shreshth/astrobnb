@@ -12,7 +12,7 @@ function StarRating({ rating }: { rating: number }) {
       {Array.from({ length: 5 }).map((_, i) => (
         <svg
           key={i}
-          className={`h-4 w-4 ${i < rating ? "text-gold-500" : "text-white/10"}`}
+          className={`h-4 w-4 ${i < rating ? "text-gold-500" : "text-[var(--theme-text-muted)]"}`}
           fill="currentColor"
           viewBox="0 0 20 20"
         >
@@ -30,10 +30,10 @@ function ReviewCard({ review, isActive }: { review: Review; isActive: boolean })
         isActive ? "opacity-100 translate-x-0" : "opacity-0 translate-x-8 pointer-events-none"
       }`}
     >
-      <div className="mx-auto w-full max-w-2xl rounded-2xl border border-white/[0.06] bg-white/[0.03] px-8 py-10 backdrop-blur-xl md:px-12 md:py-12">
+      <div className="mx-auto w-full max-w-2xl rounded-2xl border border-[var(--theme-border)] bg-[var(--theme-card-bg)] px-8 py-10 backdrop-blur-xl md:px-12 md:py-12 shadow-[0_2px_8px_var(--theme-shadow)]">
         <StarRating rating={review.rating} />
 
-        <blockquote className="mt-6 text-base leading-relaxed text-white/60 md:text-lg md:leading-relaxed">
+        <blockquote className="mt-6 text-base leading-relaxed text-[var(--theme-text-secondary)] md:text-lg md:leading-relaxed">
           &ldquo;{review.quote}&rdquo;
         </blockquote>
 
@@ -42,8 +42,8 @@ function ReviewCard({ review, isActive }: { review: Review; isActive: boolean })
             {review.name.charAt(0)}
           </div>
           <div>
-            <div className="text-sm font-bold text-white">{review.name}</div>
-            <div className="text-xs text-white/30">
+            <div className="text-sm font-bold text-[var(--theme-heading)]">{review.name}</div>
+            <div className="text-xs text-[var(--theme-text-muted)]">
               {review.role} &middot; {review.location}
             </div>
           </div>
@@ -75,10 +75,10 @@ export function ReviewsSection() {
       <ScrollReveal>
         <div className="text-center max-w-xl mx-auto">
           <Overline>What Our Clients Say</Overline>
-          <h2 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
+          <h2 className="text-2xl font-bold tracking-tight text-[var(--theme-heading)] sm:text-3xl">
             Trusted by Property Owners Across Canada
           </h2>
-          <p className="mx-auto mt-3 max-w-lg text-sm leading-relaxed text-white/40">
+          <p className="mx-auto mt-3 max-w-lg text-sm leading-relaxed text-[var(--theme-text-secondary)]">
             Real reviews from property owners and guests who trust AstroBnB with their investments and stays.
           </p>
         </div>
@@ -95,7 +95,7 @@ export function ReviewsSection() {
         <div className="mt-6 flex items-center justify-center gap-4">
           <button
             onClick={prevReview}
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 text-white/30 transition-all duration-300 hover:border-accent-400/30 hover:text-accent-400"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--theme-border)] text-[var(--theme-text-muted)] transition-all duration-300 hover:border-accent-400/30 hover:text-accent-400"
             aria-label="Previous review"
           >
             <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -111,7 +111,7 @@ export function ReviewsSection() {
                 className={`h-1.5 rounded-full transition-all duration-500 ${
                   i === activeIndex
                     ? "w-6 bg-accent-400"
-                    : "w-1.5 bg-white/15 hover:bg-white/30"
+                    : "w-1.5 bg-[var(--theme-text-muted)] hover:bg-[var(--theme-text-secondary)]"
                 }`}
                 aria-label={`Review ${i + 1}`}
               />
@@ -120,7 +120,7 @@ export function ReviewsSection() {
 
           <button
             onClick={nextReview}
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 text-white/30 transition-all duration-300 hover:border-accent-400/30 hover:text-accent-400"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--theme-border)] text-[var(--theme-text-muted)] transition-all duration-300 hover:border-accent-400/30 hover:text-accent-400"
             aria-label="Next review"
           >
             <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>

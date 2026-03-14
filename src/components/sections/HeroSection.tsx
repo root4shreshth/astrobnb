@@ -15,16 +15,23 @@ const TRUST_BADGES = [
 ];
 
 const SLIDESHOW_IMAGES = [
+  // Real AstroBnB property photos
+  "/images/properties/cottage-lake-view.jpg",
   "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1920&q=80",
+  "/images/properties/cottage-living-room.jpg",
   "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1920&q=80",
+  "/images/properties/cottage-vaulted-ceiling.jpg",
   "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1920&q=80",
+  "/images/properties/kingston-heritage-bedroom.jpg",
   "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=1920&q=80",
+  "/images/properties/cottage-exterior-back.jpg",
   "https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=1920&q=80",
+  "/images/properties/kingston-city-view.jpg",
   "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=1920&q=80",
-  "https://images.unsplash.com/photo-1602343168117-bb8bbe693f47?w=1920&q=80",
+  "/images/properties/cottage-dining-snow.jpg",
   "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=1920&q=80",
+  "/images/properties/cottage-hot-tub.jpg",
   "https://images.unsplash.com/photo-1583608205776-bfd35f0d9f83?w=1920&q=80",
-  "https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=1920&q=80",
 ];
 
 const SLIDE_INTERVAL = 5000;

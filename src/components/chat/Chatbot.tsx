@@ -95,7 +95,7 @@ export function Chatbot() {
         role: "assistant",
         content:
           data.reply ||
-          "Sorry, I'm having trouble right now. Please try again or email us at info@astrobnb.ca.",
+          "Sorry, I'm having trouble right now. Please try again or email us at admin@astrobnb.ca.",
       };
 
       setMessages((prev) => [...prev, assistantMessage]);
@@ -106,7 +106,7 @@ export function Chatbot() {
           id: (Date.now() + 1).toString(),
           role: "assistant",
           content:
-            "Oops, something went wrong. Please try again or reach us at info@astrobnb.ca.",
+            "Oops, something went wrong. Please try again or reach us at admin@astrobnb.ca.",
         },
       ]);
     } finally {

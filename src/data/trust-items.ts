@@ -7,9 +7,9 @@ export const trustItems = [
   },
   {
     icon: "banknote",
-    title: "$1M Liability Coverage",
+    title: "$2M Liability Coverage",
     description:
-      "Comprehensive insurance protects your property and gives you complete peace of mind.",
+      "Comprehensive liability coverage provided by Airbnb and other STR platforms protects your property and gives you complete peace of mind.",
   },
   {
     icon: "headphones",

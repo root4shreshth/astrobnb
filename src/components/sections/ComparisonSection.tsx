@@ -17,7 +17,7 @@ function CheckIcon() {
 
 function XIcon() {
   return (
-    <svg className="h-4 w-4 shrink-0 text-white/10" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+    <svg className="h-4 w-4 shrink-0 text-[var(--theme-text-muted)]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
       <path strokeLinecap="round" strokeLinejoin="round" d="M6 18 18 6M6 6l12 12" />
     </svg>
   );
@@ -29,10 +29,10 @@ export function ComparisonSection() {
       <ScrollReveal>
         <div className="text-center max-w-xl mx-auto">
           <Overline>Why Short-Term?</Overline>
-          <h2 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
+          <h2 className="text-2xl font-bold tracking-tight text-[var(--theme-heading)] sm:text-3xl">
             The Numbers Speak for Themselves
           </h2>
-          <p className="mx-auto mt-3 max-w-lg text-sm leading-relaxed text-white/40">
+          <p className="mx-auto mt-3 max-w-lg text-sm leading-relaxed text-[var(--theme-text-secondary)]">
             See why smart property owners are switching from long-term leases to short-term management.
           </p>
         </div>
@@ -49,10 +49,10 @@ export function ComparisonSection() {
               <div className="text-2xl font-extrabold text-accent-400 sm:text-3xl">
                 {stat.value}
               </div>
-              <div className="mt-1 text-xs font-bold text-white/60">
+              <div className="mt-1 text-xs font-bold text-[var(--theme-text-secondary)]">
                 {stat.label}
               </div>
-              <div className="mt-0.5 text-[10px] text-white/25">
+              <div className="mt-0.5 text-[10px] text-[var(--theme-text-muted)]">
                 {stat.sublabel}
               </div>
             </div>
@@ -62,14 +62,14 @@ export function ComparisonSection() {
 
       {/* Desktop Table */}
       <ScrollReveal delay={0.3}>
-        <div className="mt-10 hidden md:block overflow-hidden rounded-2xl border border-white/5 bg-white/[0.02] backdrop-blur-xl">
+        <div className="mt-10 hidden md:block overflow-hidden rounded-2xl border border-[var(--theme-border)] bg-[var(--theme-surface)] backdrop-blur-xl">
           <div className="grid grid-cols-2">
-            <div className="border-b border-r border-white/5 bg-white/[0.03] px-8 py-4">
-              <h3 className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/25">
+            <div className="border-b border-r border-[var(--theme-border)] bg-[var(--theme-icon-bg)] px-8 py-4">
+              <h3 className="text-[10px] font-bold uppercase tracking-[0.2em] text-[var(--theme-text-muted)]">
                 Traditional Lease
               </h3>
             </div>
-            <div className="border-b border-white/5 bg-accent-500/8 px-8 py-4">
+            <div className="border-b border-[var(--theme-border)] bg-accent-500/8 px-8 py-4">
               <h3 className="text-[10px] font-bold uppercase tracking-[0.2em] text-accent-400">
                 AstroBnB Short-Term
               </h3>
@@ -79,15 +79,15 @@ export function ComparisonSection() {
           {comparisonData.map((item, i) => (
             <div
               key={i}
-              className="grid grid-cols-2 border-b border-white/5 last:border-0 transition-colors duration-300 hover:bg-white/[0.02]"
+              className="grid grid-cols-2 border-b border-[var(--theme-border)] last:border-0 transition-colors duration-300 hover:bg-[var(--theme-icon-bg)]"
             >
-              <div className="flex items-center gap-4 border-r border-white/5 px-8 py-4">
+              <div className="flex items-center gap-4 border-r border-[var(--theme-border)] px-8 py-4">
                 <XIcon />
-                <span className="text-sm text-white/30">{item.longTerm}</span>
+                <span className="text-sm text-[var(--theme-text-muted)]">{item.longTerm}</span>
               </div>
               <div className="flex items-center gap-4 px-8 py-4">
                 <CheckIcon />
-                <span className="text-sm font-medium text-white/70">{item.shortTerm}</span>
+                <span className="text-sm font-medium text-[var(--theme-text)]">{item.shortTerm}</span>
               </div>
             </div>
           ))}
@@ -97,15 +97,15 @@ export function ComparisonSection() {
       {/* Mobile Cards */}
       <div className="mt-10 md:hidden space-y-4">
         <ScrollReveal delay={0.3}>
-          <div className="rounded-2xl border border-white/5 bg-white/[0.02] p-6">
-            <h3 className="text-[10px] font-bold uppercase tracking-widest text-white/20 mb-5">
+          <div className="rounded-2xl border border-[var(--theme-border)] bg-[var(--theme-surface)] p-6">
+            <h3 className="text-[10px] font-bold uppercase tracking-widest text-[var(--theme-text-muted)] mb-5">
               Traditional Lease
             </h3>
             <div className="space-y-4">
               {comparisonData.map((item, i) => (
                 <div key={i} className="flex items-start gap-3">
                   <XIcon />
-                  <span className="text-sm text-white/30">{item.longTerm}</span>
+                  <span className="text-sm text-[var(--theme-text-muted)]">{item.longTerm}</span>
                 </div>
               ))}
             </div>
@@ -121,7 +121,7 @@ export function ComparisonSection() {
               {comparisonData.map((item, i) => (
                 <div key={i} className="flex items-start gap-3">
                   <CheckIcon />
-                  <span className="text-sm font-medium text-white/70">{item.shortTerm}</span>
+                  <span className="text-sm font-medium text-[var(--theme-text)]">{item.shortTerm}</span>
                 </div>
               ))}
             </div>

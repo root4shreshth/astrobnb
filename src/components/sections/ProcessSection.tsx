@@ -27,10 +27,10 @@ export function ProcessSection() {
       <ScrollReveal>
         <div className="text-center max-w-xl mx-auto">
           <Overline>How It Works</Overline>
-          <h2 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
+          <h2 className="text-2xl font-bold tracking-tight text-[var(--theme-heading)] sm:text-3xl">
             Three Steps to Passive Income
           </h2>
-          <p className="mx-auto mt-3 max-w-lg text-sm leading-relaxed text-white/40">
+          <p className="mx-auto mt-3 max-w-lg text-sm leading-relaxed text-[var(--theme-text-secondary)]">
             Getting started is simple. No long-term contracts, no hidden fees.
           </p>
         </div>
@@ -38,23 +38,23 @@ export function ProcessSection() {
 
       <div className="relative mt-16">
         {/* Connecting line (desktop) */}
-        <div className="absolute top-12 left-[16%] right-[16%] hidden h-px bg-gradient-to-r from-transparent via-white/8 to-transparent md:block" />
+        <div className="absolute top-12 left-[16%] right-[16%] hidden h-px bg-gradient-to-r from-transparent via-[var(--theme-border)] to-transparent md:block" />
 
         <div className="grid gap-12 md:grid-cols-3 md:gap-8">
           {processSteps.map((step, i) => (
             <ScrollReveal key={step.number} delay={i * 0.15}>
               <div className="flex flex-col items-center text-center group">
-                <div className="relative mb-6 flex h-20 w-20 items-center justify-center rounded-2xl border border-white/5 bg-white/[0.03] transition-all duration-500 group-hover:-translate-y-1 group-hover:bg-white/[0.06] group-hover:border-white/15">
+                <div className="relative mb-6 flex h-20 w-20 items-center justify-center rounded-2xl border border-[var(--theme-border)] bg-[var(--theme-icon-bg)] transition-all duration-500 group-hover:-translate-y-1 group-hover:bg-[var(--theme-surface-hover)] group-hover:border-[var(--theme-border-hover)]">
                   {icons[step.icon]}
                   <span className="absolute -top-2 -right-2 flex h-7 w-7 items-center justify-center rounded-lg bg-accent-500 text-xs font-bold text-white shadow-md">
                     {step.number}
                   </span>
                 </div>
 
-                <h3 className="text-base font-bold text-white mb-2">
+                <h3 className="text-base font-bold text-[var(--theme-heading)] mb-2">
                   {step.title}
                 </h3>
-                <p className="max-w-xs text-sm leading-relaxed text-white/35">
+                <p className="max-w-xs text-sm leading-relaxed text-[var(--theme-text-secondary)]">
                   {step.description}
                 </p>
               </div>

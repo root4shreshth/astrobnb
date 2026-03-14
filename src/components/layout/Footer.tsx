@@ -57,15 +57,15 @@ export function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-white/5 bg-dark-950 py-24">
+    <footer className="border-t border-[var(--theme-divider)] bg-[var(--theme-bg-alt)] py-24 transition-colors duration-400">
       <Container>
         <div className="grid gap-16 md:grid-cols-4 lg:grid-cols-5">
           {/* Brand */}
           <div className="md:col-span-2">
-            <div className="text-xl font-black uppercase tracking-[0.3em] text-white">
+            <div className="text-xl font-black uppercase tracking-[0.3em] text-[var(--theme-heading)]">
               {SITE_NAME}
             </div>
-            <p className="mt-8 text-sm leading-[1.8] text-white/30 max-w-sm font-medium">
+            <p className="mt-8 text-sm leading-[1.8] text-[var(--theme-text-muted)] max-w-sm font-medium">
               Full-service short-term rental management across Canada.
               We handle everything so you can earn passive income without the hassle.
             </p>
@@ -79,7 +79,7 @@ export function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={social.label}
-                  className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.06] bg-white/[0.03] text-white/30 transition-all duration-300 hover:border-accent-400/30 hover:bg-accent-400/10 hover:text-accent-400 hover:scale-110"
+                  className="flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--theme-border)] bg-[var(--theme-surface)] text-[var(--theme-text-muted)] transition-all duration-300 hover:border-accent-400/30 hover:bg-accent-400/10 hover:text-accent-400 hover:scale-110"
                 >
                   {social.icon}
                 </a>
@@ -89,7 +89,7 @@ export function Footer() {
 
           {/* Navigation */}
           <div>
-            <h4 className="text-[10px] font-black uppercase tracking-[0.3em] text-white">
+            <h4 className="text-[10px] font-black uppercase tracking-[0.3em] text-[var(--theme-heading)]">
               Navigate
             </h4>
             <nav className="mt-8 flex flex-col gap-4">
@@ -97,7 +97,7 @@ export function Footer() {
                 <a
                   key={link.href}
                   href={link.href}
-                  className="text-xs font-bold text-white/30 hover:text-accent-400 transition-colors duration-300"
+                  className="text-xs font-bold text-[var(--theme-text-muted)] hover:text-accent-400 transition-colors duration-300"
                 >
                   {link.label}
                 </a>
@@ -107,17 +107,29 @@ export function Footer() {
 
           {/* Contact */}
           <div className="md:col-span-1">
-            <h4 className="text-[10px] font-black uppercase tracking-[0.3em] text-white">
+            <h4 className="text-[10px] font-black uppercase tracking-[0.3em] text-[var(--theme-heading)]">
               Contact
             </h4>
-            <div className="mt-8 flex flex-col gap-4 text-xs font-bold text-white/30">
+            <div className="mt-8 flex flex-col gap-4 text-xs font-bold text-[var(--theme-text-muted)]">
               <a
-                href="mailto:info@astrobnb.ca"
+                href="tel:+17059701493"
                 className="hover:text-accent-400 transition-colors duration-300"
               >
-                info@astrobnb.ca
+                +1 (705) 970-1493
               </a>
-              <p>Corporate Office, Canada</p>
+              <a
+                href="mailto:admin@astrobnb.ca"
+                className="hover:text-accent-400 transition-colors duration-300"
+              >
+                admin@astrobnb.ca
+              </a>
+              <a
+                href="mailto:founder.shivansh@astrobnb.ca"
+                className="hover:text-accent-400 transition-colors duration-300"
+              >
+                founder.shivansh@astrobnb.ca
+              </a>
+              <p>404 | 131 Notch Hill Road<br />Kingston, ON K7M 2X4</p>
             </div>
           </div>
 
@@ -127,13 +139,13 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-32 flex flex-col items-center justify-between gap-8 border-t border-white/5 pt-12 md:flex-row">
-          <div className="text-[9px] font-bold uppercase tracking-[0.4em] text-white/10">
+        <div className="mt-32 flex flex-col items-center justify-between gap-8 border-t border-[var(--theme-divider)] pt-12 md:flex-row">
+          <div className="text-[9px] font-bold uppercase tracking-[0.4em] text-[var(--theme-text-muted)]">
             &copy; {currentYear} {SITE_NAME} Group. All Rights Reserved.
           </div>
-          <div className="flex gap-8 text-[9px] font-bold uppercase tracking-[0.4em] text-white/10">
-            <a href="#" className="hover:text-white/40">Privacy Policy</a>
-            <a href="#" className="hover:text-white/40">Terms of Service</a>
+          <div className="flex gap-8 text-[9px] font-bold uppercase tracking-[0.4em] text-[var(--theme-text-muted)]">
+            <a href="#" className="hover:text-[var(--theme-text-secondary)]">Privacy Policy</a>
+            <a href="#" className="hover:text-[var(--theme-text-secondary)]">Terms of Service</a>
           </div>
         </div>
       </Container>

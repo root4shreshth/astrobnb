@@ -17,7 +17,7 @@ function FeatureCheck({ text }: { text: string }) {
       >
         <path strokeLinecap="round" strokeLinejoin="round" d="m4.5 12.75 6 6 9-13.5" />
       </svg>
-      <span className="text-xs leading-relaxed text-white/40">{text}</span>
+      <span className="text-xs leading-relaxed text-[var(--theme-text-secondary)]">{text}</span>
     </li>
   );
 }
@@ -75,10 +75,10 @@ export function SegmentationSection() {
       <ScrollReveal>
         <div className="text-center max-w-xl mx-auto">
           <Overline>Our Services</Overline>
-          <h2 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
+          <h2 className="text-2xl font-bold tracking-tight text-[var(--theme-heading)] sm:text-3xl">
             Which Describes You Best?
           </h2>
-          <p className="mx-auto mt-3 max-w-lg text-sm leading-relaxed text-white/40">
+          <p className="mx-auto mt-3 max-w-lg text-sm leading-relaxed text-[var(--theme-text-secondary)]">
             Whether you want complete hands-off management or expert guidance, we have a path for you.
           </p>
         </div>
@@ -94,17 +94,17 @@ export function SegmentationSection() {
               <Badge variant="accent" className="mb-3 self-start">
                 {seg.badge}
               </Badge>
-              <h3 className="text-base font-bold text-white">{seg.title}</h3>
+              <h3 className="text-base font-bold text-[var(--theme-heading)]">{seg.title}</h3>
               <p className="mt-1 text-[10px] font-semibold uppercase tracking-[0.15em] text-accent-400">
                 {seg.subtitle}
               </p>
-              <p className="mt-3 text-sm leading-relaxed text-white/40">
+              <p className="mt-3 text-sm leading-relaxed text-[var(--theme-text-secondary)]">
                 {seg.description}
               </p>
 
               {/* Expanded feature list */}
-              <div className="mt-5 border-t border-white/5 pt-5">
-                <p className="mb-3 text-[10px] font-bold uppercase tracking-[0.15em] text-white/25">
+              <div className="mt-5 border-t border-[var(--theme-divider)] pt-5">
+                <p className="mb-3 text-[10px] font-bold uppercase tracking-[0.15em] text-[var(--theme-text-muted)]">
                   What&apos;s Included
                 </p>
                 <ul className="space-y-2.5">
